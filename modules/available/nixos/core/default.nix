@@ -33,15 +33,19 @@
     stopIfChanged = false;
   };
 
-  services.automatic-timezoned.enable = true;
+  services = {
+    automatic-timezoned.enable = true;
 
-  services.geoclue2 = {
-    enable = true;
-    enableWifi = true;
-    geoProviderUrl = "https://api.beacondb.net/v1/geolocate";
-    appConfig."automatic-timezoned" = {
-      isAllowed = true;
-      isSystem = true;
+    kmscon.enable = true;
+
+    geoclue2 = {
+      enable = true;
+      enableWifi = true;
+      geoProviderUrl = "https://api.beacondb.net/v1/geolocate";
+      appConfig."automatic-timezoned" = {
+        isAllowed = true;
+        isSystem = true;
+      };
     };
   };
 
