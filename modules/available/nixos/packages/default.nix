@@ -22,7 +22,7 @@
     inputs.omniflake.flakes.zen-browser-flake.packages.${pkgs.stdenv.hostPlatform.system}.default
     adwaita-icon-theme
     antigravity-cli
-    master.bitwarden-desktop
+    bitwarden-desktop
     alsa-utils
     beeper
     element-desktop
