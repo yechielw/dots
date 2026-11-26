@@ -3,20 +3,21 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
+  nix-update-script,
 }:
 
 buildGoModule rec {
   pname = "ast-cli";
-  version = "2.3.65";
+  version = "2.3.72-sevrity-threshold";
 
   src = fetchFromGitHub {
     owner = "Checkmarx";
     repo = "ast-cli";
     rev = version;
-    hash = "sha256-uFWHjZvrEKIq8hVwCgOZg+0be9RsPNZyvT0hX6lwbE4=";
+    hash = "sha256-McoNGZm9LIfloGG5uI2Av04Jj2wyPjFKJEOrb4o0bEw=";
   };
 
-  vendorHash = "sha256-B3fMoLzC7MIEwe3i+o4sQj7gGWiDM7UtRxiiUJFnP90=";
+  vendorHash = "sha256-HafgjqgzjMgV14DLZZfDj9yiEXmIOGeyodAJA1gGUWA=";
 
   ldflags = [
     "-s"
@@ -42,6 +43,14 @@ buildGoModule rec {
     "$out/bin/cx" completion powershell \
       > "$out/share/powershell/cx.Completion.ps1"
   '';
+
+  passthru.updateScript = nix-update-script {
+    attrPath = "ast-cli";
+    extraArgs = [
+      "--file"
+      "packages/ast-cli/update.nix"
+    ];
+  };
 
   meta = {
     description = "A CLI project wrapping application security testing (AST) APIs";
