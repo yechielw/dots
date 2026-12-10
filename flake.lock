@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1794032875,
-        "narHash": "sha256-ppz4Fzx960vvrK01HzeTL8Lv9yQ9cYhx8KwCYHAprlY=",
+        "lastModified": 1796636630,
+        "narHash": "sha256-chLhrDZKjOLJBYCBfy0FznmxoFQdjZu5jVlBH4q1lls=",
         "owner": "Containerpak",
         "repo": "cpak",
-        "rev": "9d028e2d255b52934f332a60f2720960ae0e8922",
+        "rev": "93a5d82c055385b473a9d4b84c5f4fd7421370d9",
         "type": "github"
       },
       "original": {
