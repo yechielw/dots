@@ -273,11 +273,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1794096723,
-        "narHash": "sha256-aQWmY0vfbPmQq+wKVTRMWKObfS9taPuz8ihjxlqdh08=",
+        "lastModified": 1796757986,
+        "narHash": "sha256-Cep/C8R1cd1slpJSBt5cnEj6FNY5okTtDSWLFY+lcWg=",
         "owner": "fzakaria",
         "repo": "omniflake",
-        "rev": "a39e16f595d2d9cf475001e97e550239f6335bbe",
+        "rev": "1bd497079c815c351c68d9a9d1cd54866c5f863b",
         "type": "github"
       },
       "original": {
