@@ -1,5 +1,11 @@
 {
   programs = {
+
+    _1password.enable = true;
+    _1password-gui = {
+      enable = true;
+      polkitPolicyOwners = [ "yechiel" ];
+    };
     ssh = {
       extraConfig = ''
         Host eu.nixbuild.net
