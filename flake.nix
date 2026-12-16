@@ -25,8 +25,7 @@
     };
 
     cpak.url = "github:Containerpak/cpak/v2";
-
-    # end of temp bug fixes
+    rex-rune.url = "github:shuv1337/rex-rune";
 
     profilepic = {
       url = "https://github.com/yechielw.png";
