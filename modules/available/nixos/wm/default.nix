@@ -6,7 +6,7 @@
 {
   imports = [
     inputs.omniflake.pinned.vicinae.nixosModules.default
-    inputs.omniflake.pinned.dankmaterialshell.nixosModules.default
+    inputs.omniflake.pinned."dux-shell".nixosModules.default
     inputs.cpak.nixosModules.default
   ];
 
@@ -60,8 +60,6 @@
   programs = {
     dank-material-shell = {
       enable = true;
-      quickshell.package =
-        inputs.omniflake.flakes.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       systemd = {
         enable = true; # Systemd service for auto-start
@@ -76,6 +74,7 @@
       enableCalendarEvents = true; # Calendar integration (khal)
       enableClipboardPaste = true; # Pasting from the clipboard history (wtype)
     };
+    dux-calendar.enable = true;
     seahorse.enable = true;
     # dwl.enable = true;
     firefox.enable = true; # left becaus its default
@@ -90,9 +89,9 @@
     hyprland = {
       enable = true;
       # withUWSM = true;
-      package = inputs.omniflake.pinned.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      package = inputs.omniflake.flakes.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
       portalPackage =
-        inputs.omniflake.pinned.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+        inputs.omniflake.flakes.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     };
     hyprlock.enable = false;
   };
