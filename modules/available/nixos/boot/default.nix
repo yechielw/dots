@@ -41,4 +41,5 @@
     kernelPackages = pkgs.linuxPackages_cachyos;
     # kernelPackages = pkgs.linuxPackages_zen;
   };
+  services.bootvine.enable = true;
 }
