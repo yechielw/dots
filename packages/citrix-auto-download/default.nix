@@ -7,10 +7,16 @@
 }:
 
 let
-  inherit (citrix-workspace) version;
+  upstreamSrc = citrix-workspace.src;
+  inherit (citrix-workspace.meta) homepage;
 
   src = stdenvNoCC.mkDerivation {
-    name = "linuxx64-${version}.tar.gz";
+    inherit (upstreamSrc)
+      name
+      outputHash
+      outputHashAlgo
+      outputHashMode
+      ;
 
     nativeBuildInputs = [
       curl
@@ -20,19 +26,20 @@ let
     dontUnpack = true;
 
     buildCommand = ''
+      set -o pipefail
       downloadUrl="$(${curl}/bin/curl \
         --cacert ${cacert}/etc/ssl/certs/ca-bundle.crt \
         --fail \
         --location \
         --silent \
         --show-error \
-        https://www.citrix.com/downloads/workspace-app/betas-and-tech-previews/workspace-app-tp-for-linux.html \
-        | ${htmlq}/bin/htmlq -a rel 'a.ctx-dl-link[rel*="/linuxx64-"]')"
+        "${homepage}" \
+        | ${htmlq}/bin/htmlq -a rel 'a.ctx-dl-link[rel*="/${upstreamSrc.name}?"]')"
 
       case "$downloadUrl" in
-        //downloads.citrix.com/*/linuxx64-${version}.tar.gz\?*) ;;
+        //downloads.citrix.com/*/${upstreamSrc.name}\?*) ;;
         *)
-          echo "Unexpected Citrix download URL: $downloadUrl" >&2
+          echo "Could not find ${upstreamSrc.name} on ${homepage}" >&2
           exit 1
           ;;
       esac
@@ -46,10 +53,6 @@ let
         "https:$downloadUrl" \
         --output "$out"
     '';
-
-    outputHashAlgo = "sha256";
-    outputHashMode = "flat";
-    outputHash = "sha256-B5L4vjMgBVRHiD+Q6i0pK5RSXyQgGoSxWeIvFB61wJ0=";
   };
 in
 citrix-workspace.overrideAttrs (_: {
