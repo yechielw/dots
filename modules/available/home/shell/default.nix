@@ -23,7 +23,11 @@
         credential.helper = "${pkgs.git-credential-manager}/bin/git-credential-manager";
 
         init.defaultBranch = "master";
-        pull.rebase = false;
+        fetch.prune = true;
+        pull.ff = "only";
+        push.autoSetupRemote = true;
+        rebase.autoStash = true;
+        rerere.enabled = true;
       };
       signing = {
         format = "ssh";

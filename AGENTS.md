@@ -126,6 +126,23 @@ Current examples include Home Manager, the master Nixpkgs channel, and Git hooks
 - New files must be known to Git before evaluating the flake because Git-backed flakes
   omit untracked files. Do not commit or push unless explicitly requested.
 
+## Branches and pull requests
+
+- Keep `master` clean. Fetch with `git fetch origin` and start each task on a
+  short-lived local branch with `git switch --no-track -c feat/topic origin/master`.
+  Choose a descriptive prefix such as `fix/`, `docs/`, or `ci/` as appropriate.
+- If the checkout contains unrelated work, use a separate worktree with
+  `git worktree add --no-track -b feat/topic ../dots-topic origin/master`.
+  Preserve the original checkout and index.
+- When authorized to publish, stage only the intended paths, review the staged
+  diff, run the hooks, and commit. Use `git push -u origin HEAD` and
+  `gh pr create --base master --fill` for one logical change per PR.
+- Keep the PR up to date with `master` and monitor `gh pr checks --watch`.
+  The required **Check flake** job runs `nix flake check`. Never bypass it.
+- Merge only when authorized. Prefer a squash merge and delete the merged
+  feature branch. Fast-forward a clean local `master` with `git pull --ff-only`.
+  Leave dirty checkouts alone.
+
 ## Formatting and Git hooks
 
 The flake formatter is the `treefmt-nix` wrapper configured in `treefmt.nix`. It runs
@@ -202,7 +219,7 @@ nix build --no-link .#<package-name>
 Recommended minimum validation:
 
 - Documentation: inspect the Markdown diff and run the relevant Markdown hook. For this
-  file, run `nix develop -c prek run mdsh --files AGENTS.md` and inspect the result.
+  file, run `nix develop -c prek run treefmt --files AGENTS.md` and inspect the result.
 - Nix module or host/home change: format touched Nix files, run the no-build flake
   check, evaluate the affected option or derivation, and build it when practical.
 - Package or wrapper change: format touched Nix files and build the affected package.
