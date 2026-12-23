@@ -96,7 +96,7 @@ hl.window_rule({
 	name = "citrix-session-window-workspace-and-focus",
 	match = { class = "Wfica.*" },
 	workspace = "8",
-	no_initial_focus = true,
+	-- no_initial_focus = true,
 })
 hl.window_rule({
 	name = "burp-filter-dialog-float",
