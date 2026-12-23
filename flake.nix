@@ -26,6 +26,8 @@
 
     cpak.url = "github:Containerpak/cpak/v2";
     rex-rune.url = "github:shuv1337/rex-rune";
+    pomela.url = "github:yechielw/pomela";
+    shotter.url = "github:yechielw/shotter-linux";
 
     profilepic = {
       url = "https://github.com/yechielw.png";

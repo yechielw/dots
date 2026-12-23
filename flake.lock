@@ -106,6 +106,24 @@
         "type": "github"
       }
     },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib_2"
+      },
+      "locked": {
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -262,6 +280,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib_2": {
+      "locked": {
+        "lastModified": 1793504054,
+        "narHash": "sha256-ThkfL3D/FhCiZFc9+3BtxwuMmpuK+/bGtXCSo1+yVew=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "7851ba61fd862b277cb6a9cef37394bc18bb94e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797189117,
@@ -280,6 +313,22 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1794890597,
+        "narHash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1793735720,
         "narHash": "sha256-smoxPKrzAhdGuFd2LLnG4m8P6IrZuW95DVyzjnlab7w=",
         "owner": "NixOS",
@@ -290,6 +339,22 @@
       "original": {
         "owner": "NixOS",
         "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1793726008,
+        "narHash": "sha256-jQp1wKvbwWdLBASTXkSi/VYmDJ5AbBi1WvcMt9HWJC8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1d060086d60cb76a40cf37109f979d88a5bd6396",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -315,6 +380,24 @@
       "original": {
         "owner": "fzakaria",
         "repo": "omniflake",
+        "type": "github"
+      }
+    },
+    "pomela": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797430919,
+        "narHash": "sha256-CV5p7vF5C/qxX0NGvDAKgSATTJ3oTzvSE3qbFHVIgfs=",
+        "owner": "yechielw",
+        "repo": "pomela",
+        "rev": "9678f89b6a9c78c6238ed03b9e3747ac6c1769c9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yechielw",
+        "repo": "pomela",
         "type": "github"
       }
     },
@@ -355,7 +438,7 @@
     },
     "rex-rune": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "zig": "zig"
       },
       "locked": {
@@ -378,10 +461,31 @@
         "flake-utils-plus": "flake-utils-plus",
         "nixpkgs": "nixpkgs_2",
         "omniflake": "omniflake",
+        "pomela": "pomela",
         "profilepic": "profilepic",
         "rex-rune": "rex-rune",
+        "shotter": "shotter",
         "snowfall-lib": "snowfall-lib",
         "stable": "stable"
+      }
+    },
+    "shotter": {
+      "inputs": {
+        "flake-parts": "flake-parts_2",
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1793884790,
+        "narHash": "sha256-t9Hlj8rpDrFHYWr6scXjTC6W2wEfPkOjtB9D1DobP6k=",
+        "owner": "yechielw",
+        "repo": "shotter-linux",
+        "rev": "24a51acbe327f47503ec6d558b5d2df50c053ed6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yechielw",
+        "repo": "shotter-linux",
+        "type": "github"
       }
     },
     "snowfall-lib": {
