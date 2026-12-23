@@ -23,6 +23,7 @@
     work
     lib.yechiel.nixos."users/yechiel"
     lerd
+    gitops
   ];
 
   boot = {
