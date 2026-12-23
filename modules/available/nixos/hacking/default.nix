@@ -17,7 +17,7 @@
     #python3Packages.bloodhound-py
     metasploit
     caido-cli
-    # netexec
+    yechiel.netexec
     seclists
     (pkgs.wordlists.override {
       lists = with pkgs; [
