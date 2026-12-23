@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -15,6 +16,7 @@
   environment.systemPackages = with pkgs; [
     #    citrix_workspace
     microsoft-edge
+    inputs.pomela.packages.${pkgs.stdenv.hostPlatform.system}.default
     #master.citrix-workspace
     # yechiel.citrix-auto-download
     yechiel.citrix-beta
