@@ -20,6 +20,8 @@
     yechiel.nvim
     inputs.omniflake.flakes.raise.defaultPackage.${pkgs.stdenv.hostPlatform.system}
     inputs.omniflake.flakes.zen-browser-flake.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.shotter.packages.${pkgs.stdenv.hostPlatform.system}.default
     adwaita-icon-theme
     antigravity-cli
     bitwarden-desktop
