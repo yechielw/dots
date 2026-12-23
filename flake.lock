@@ -264,11 +264,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -305,11 +305,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797390457,
-        "narHash": "sha256-6gG3jADB4b6mi6sWoN+EepU4O+cIuXtttjilG3k9Nig=",
+        "lastModified": 1798037069,
+        "narHash": "sha256-fdU1dM8AOoT7IBNjgvTRaNcMOkPBNZaXZbRw+Zlcpzs=",
         "owner": "fzakaria",
         "repo": "omniflake",
-        "rev": "3779c54f2de22b935343e23880c8a4c175672709",
+        "rev": "552e93a98206c3dc3b0f997da1eb0234e93949bd",
         "type": "github"
       },
       "original": {
@@ -359,11 +359,11 @@
         "zig": "zig"
       },
       "locked": {
-        "lastModified": 1797402014,
-        "narHash": "sha256-yt9OL8JQIWorIrjmzGo55hesae2dONqt7A9hEAJHs8g=",
+        "lastModified": 1797991164,
+        "narHash": "sha256-Nya+p0AaBjVMgcWBwP/5y2sp8W5qao31Gg53gFMbSLg=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "eb879bc014996fbf2000ba1567603c4b4a949726",
+        "rev": "f56d3732461465802893c0fee988aa67e9ce9c9f",
         "type": "github"
       },
       "original": {
@@ -414,12 +414,12 @@
     },
     "stable": {
       "locked": {
-        "lastModified": 1797243615,
-        "narHash": "sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=",
-        "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
-        "revCount": 1132091,
+        "lastModified": 1797808816,
+        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "revCount": 1132759,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1132091%2Brev-58ac2f0e900fb9d4929b18f4e4c5864aeabeb978/01a27ac8-04eb-7981-94b1-39200e488e23/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1132759%2Brev-1fbe61b5b2777efca71359c92e61e1a638760997/01a299ad-fcae-7883-bb21-bf9593a3fe4a/source.tar.gz"
       },
       "original": {
         "type": "tarball",
