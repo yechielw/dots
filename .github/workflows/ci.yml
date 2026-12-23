@@ -1,5 +1,6 @@
 name: CI
 on:
+  pull_request:
   push:
     branches:
       - master
@@ -10,7 +11,26 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  flake-check:
+    name: Check flake
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: NixOS/nix-installer-action@62c1943b776c509394b550f3f983adc14e9212d6 # main
+        with:
+          installer-version: 2.35.2
+      - name: Run flake checks
+        run: nix flake check --no-write-lock-file --print-build-logs
   build:
+    if: github.event_name == 'push'
     name: Build NixOS configuration
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -21,6 +41,8 @@ jobs:
         uses: NixOS/nix-installer-action@62c1943b776c509394b550f3f983adc14e9212d6 # main
         with:
           installer-version: 2.35.2
+      - name: Check formatting and linting
+        run: nix build --no-link --no-write-lock-file --print-build-logs .#checks.x86_64-linux.git-hooks
       - name: Configure Cachix
         uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
         with:
