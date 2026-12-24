@@ -29,6 +29,7 @@
   };
 
   services = {
+    pcscd.enable = true;
     upower = {
       criticalPowerAction = "Hibernate";
       enable = true;

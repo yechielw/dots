@@ -108,5 +108,7 @@
     tree
     # grayjay
     wike
+    age
+    age-plugin-yubikey
   ];
 }
