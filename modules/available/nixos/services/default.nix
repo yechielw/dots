@@ -80,9 +80,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-
-      jack.enable = true;
-
       wireplumber.extraConfig."60-prioritize-bluetooth" = {
         "monitor.bluez.rules" = [
           {
