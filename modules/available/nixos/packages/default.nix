@@ -101,12 +101,13 @@
     dash
     gh
     awscli2
-    avalonia-ilspy
     zip
     dnschef
     zathura
     tree
     # grayjay
     wike
+    age
+    age-plugin-yubikey
   ];
 }
