@@ -1,6 +1,6 @@
-{ netexec }:
+{ netexec, python313 }:
 
-netexec.overrideAttrs (old: {
+(netexec.override { python312 = python313; }).overrideAttrs (old: {
   # The pinned Impacket lacks signing and the mutable CBT probe API.
   postPatch = (old.postPatch or "") + ''
     substituteInPlace nxc/protocols/ldap.py \
