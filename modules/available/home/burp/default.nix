@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -13,6 +14,18 @@
 
   programs.burp = {
     enable = true;
+    # The Desktop package sets its own icon and accepts the license in its launcher.
+    # Adapt the older Home Manager module's Nixpkgs-specific override arguments.
+    package = lib.makeOverridable (
+      args:
+      inputs.omniflake.flakes.burpsuite-nix-yechielw.packages.${pkgs.stdenv.hostPlatform.system}.default.override
+        (
+          builtins.removeAttrs args [
+            "iconName"
+            "licenseAccepted"
+          ]
+        )
+    ) { inherit (pkgs) buildFHSEnv; };
     proEdition = true;
 
     cliArgs = [
@@ -25,7 +38,7 @@
     wordlists.seclists = "${pkgs.seclists}/share/wordlists/seclists";
 
     extensions = {
-      sharpener.enable = true;
+      # sharpener.enable = true;
       param-miner.enable = true;
       json-web-tokens.enable = true;
       autorize = {
@@ -44,7 +57,7 @@
       active-scan-plus-plus.enable = true;
       backslash-powered-scanner.enable = true;
       iis-tilde-enumeration-scanner.enable = true;
-      mcp-server.enable = true;
+      # mcp-server.enable = true;
       customizer.enable = true;
       exporter-plus-plus.enable = true;
     };
