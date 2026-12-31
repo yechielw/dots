@@ -5,6 +5,7 @@
 }:
 {
   environment.systemPackages = with pkgs; [
+    yechiel.wcode
     onlyoffice-desktopeditors
     hello
     helix
