@@ -25,6 +25,7 @@
     };
 
     cpak.url = "github:Containerpak/cpak/v2";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rex-rune.url = "github:shuv1337/rex-rune";
     pomela.url = "github:yechielw/pomela";
     shotter.url = "github:yechielw/shotter-linux";
