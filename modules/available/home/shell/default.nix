@@ -47,6 +47,19 @@
 
       fastSyntaxHighlighting.enable = true;
 
+      plugins = [
+        {
+          name = "rexurrect";
+          file = "rexurrect.plugin.zsh";
+          src = pkgs.fetchFromGitHub {
+            owner = "cemcatik";
+            repo = "rexurrect";
+            rev = "b00d31b003dbb020ab4969aff51ae6522f0b8991";
+            hash = "sha256-bW8ldim8ABpVK02IogsL4xGvISNNn4kiPm3hDbISweg=";
+          };
+        }
+      ];
+
       shellGlobalAliases = {
         N = "2>/dev/null";
       };
