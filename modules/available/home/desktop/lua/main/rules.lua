@@ -99,6 +99,11 @@ hl.window_rule({
 	-- no_initial_focus = true,
 })
 hl.window_rule({
+	name = "burp-organizer-filter-float",
+	match = { class = "^burp-StartBurp$", title = "^Organizer filter$" },
+	float = true,
+})
+hl.window_rule({
 	name = "burp-filter-dialog-float",
 	match = { class = "burp-StartBurp", title = ".*bfilter$" },
 	float = true,
